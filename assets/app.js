@@ -30,7 +30,7 @@
    $('recoveryActions').classList.toggle('hidden',!recovering);
  }
  function save(replaceRecovery=false){
-   if(originalRecovery!==null&&!replaceRecovery){canSave=false;storageFeedback();return false;}
+   if((readFailed||originalRecovery!==null)&&!replaceRecovery){canSave=false;storageFeedback();return false;}
    try{localStorage.setItem(K,JSON.stringify(store));originalRecovery=null;readFailed=false;canSave=true;storageFeedback();return true;}
    catch{canSave=false;storageFeedback();return false;}
  }
