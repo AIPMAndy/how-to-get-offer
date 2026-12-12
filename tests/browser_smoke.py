@@ -195,12 +195,18 @@ def run(base_url):
                 page = guarded.new_page()
                 page.goto(base_url, wait_until='networkidle')
                 assert page.locator('#storageWarning').is_visible()
+                warning = page.locator('#storageWarning').bounding_box()
+                mast = page.locator('#mast').bounding_box()
+                assert warning and mast and warning['y'] >= mast['y'] + mast['height'] - 1 and warning['y'] + warning['height'] <= height, 'initial storage warning must be fully visible before editing'
+                assert page.locator('#storageDraftBackup').is_visible()
+                page.screenshot(path=str(OUT / f'read-warning-{width}-{theme}.png'))
                 page.locator('#taskList .task input[type=checkbox]').first.check()
                 assert '1 / 100' in page.locator('#progressNum').inner_text()
                 assert page.evaluate("localStorage.getItem('how-to-get-offer.v1') === window.__expectedStored")
                 assert page.locator('#storageWarning').is_visible()
                 with page.expect_download() as backup_file:
-                    page.locator('#backup').click()
+                    page.locator('#storageDraftBackup').focus()
+                    page.locator('#storageDraftBackup').press('Enter')
                 import json
                 draft = json.loads(Path(backup_file.value.path()).read_text(encoding='utf-8'))
                 assert len(draft['done']) == 1 and draft['jobs'] == []
