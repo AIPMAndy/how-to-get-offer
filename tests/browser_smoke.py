@@ -195,6 +195,22 @@ def run(base_url):
                 page = guarded.new_page()
                 page.goto(base_url, wait_until='networkidle')
                 assert page.locator('#storageWarning').is_visible()
+                # Verify actual computed colors, not just a requested browser color scheme.
+                palette = page.evaluate("""() => Object.fromEntries(
+                    ['body','#lead','#workboard','#support','.task','.panel','#storageWarning'].map(s => {
+                        const el = document.querySelector(s), css = getComputedStyle(el);
+                        return [s, [css.backgroundColor, css.color]];
+                    }))""")
+                assert page.evaluate("matchMedia('(prefers-color-scheme: dark)').matches") == (theme == "dark")
+                if theme == "dark":
+                    assert page.evaluate("getComputedStyle(document.documentElement).colorScheme") == "dark"
+                    assert palette['body'] == ['rgb(21, 22, 25)', 'rgb(241, 242, 244)'], palette
+                    for selector in ('#workboard','#support','.task','.panel'):
+                        assert palette[selector][0] == 'rgb(32, 34, 38)', palette
+                    assert palette['#storageWarning'] == ['rgb(50, 41, 28)', 'rgb(255, 224, 165)'], palette
+                else:
+                    assert palette['body'][0] != 'rgb(21, 22, 25)', palette
+                    assert palette['#storageWarning'][0] != 'rgb(50, 41, 28)', palette
                 warning = page.locator('#storageWarning').bounding_box()
                 mast = page.locator('#mast').bounding_box()
                 assert warning and mast and warning['y'] >= mast['y'] + mast['height'] - 1 and warning['y'] + warning['height'] <= height, 'initial storage warning must be fully visible before editing'
