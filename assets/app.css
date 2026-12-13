@@ -269,3 +269,36 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 #jobForm .entry-hint{color:#992c20;font-size:14px;font-weight:600;line-height:1.5}
 #jobForm input[aria-invalid=true]{border:2px solid #ae3428}
+
+/* System dark appearance for the interactive workbook. Keep the print palette light. */
+@media screen and (prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#f1f2f4;--muted:#b4bac5;--line:#3d4149;--bg:#151619;--white:#202226;--accent:#85b4ff;--accent2:#85b4ff;--sheet:#151619;--pen:#f1f2f4;--soft:#b4bac5;--spot:#85b4ff;--on-spot:#10151e;--rule:#41454e;--shadow:none}
+ a,.foot a,.card .n,.pill,.task details summary,details > summary::marker{color:var(--accent)}
+ #lead{background-image:none}
+ #workboard,#support,.card,.panel,.resource,.task,.glass{background:#202226;border-color:var(--line);box-shadow:none}
+ #lead .step-list{background:var(--line);border-color:var(--line)}
+ #lead .step-list button{background:#202226;color:var(--ink)}
+ #lead .step-list button:hover{background:#2b2e34}
+ #lead .step-list button[aria-pressed=true]{background:#85b4ff;color:#10151e}
+ #lead .meter,.progress-track,.bar-bg{background:#373b43}
+ #lead #progressFill,.bar-fg,.progress-track div{background:var(--accent)}
+ .section-head p,.card p,.panel p.sub,.form-grid label,.stat small,.bar-head,.salary-row small,.resource small,.foot,.task details,.data-table th,.toolbox .filter-check,#tasks .task-id,#jobRows td:not([colspan]):before{color:var(--muted)}
+ .task details strong,.data-table td{color:var(--ink)}
+ .task details,.data-table td,#jobRows tr,.salary-row{border-color:var(--line)}
+ #taskList .task.is-done{background:#20332b;border-color:#40664f}
+ .task.is-done .task-line label{color:#c1d1c7}
+ .stat{background:#292c32}
+ .field,select{background:#292c32;border-color:#5a606b;color:var(--ink)}
+ .field::placeholder{color:#b4bac5}
+ .btn{background:#1958b8;color:#fff}
+ .btn:hover{background:#2468c9}
+ .btn.ghost,.btn.ghost:hover{background:#292c32;border-color:#5a606b;color:var(--ink)}
+ .data-table .rm,#jobForm .entry-hint{color:#ffb4a8}
+ #jobForm input[aria-invalid=true],input[aria-invalid=true]{border-color:#ff9f91;outline-color:#ff9f91}
+ .notice{background:#32291c;border-color:#8e7042;color:#ffe0a5}
+ .cta{background:#24272d;color:var(--ink);border:1px solid var(--line)}
+ .cta p{color:var(--muted)}
+ .cta .btn,.cta .btn.ghost{background:#85b4ff;color:#10151e}
+ html body :focus-visible{outline-color:#85b4ff;box-shadow:0 0 0 3px #151619}
+ #lead .step-list button:focus-visible{outline-color:#ffd18c}
+}
