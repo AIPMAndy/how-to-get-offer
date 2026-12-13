@@ -26,11 +26,11 @@
  function storageFeedback(){
    const recovering=originalRecovery!==null;
    $('storageWarning').classList.toggle('hidden',canSave&&!recovering);
-   $('storageMessage').textContent=recovering?'旧记录格式异常，原始数据仍在本机，当前编辑不会覆盖它。请先下载原始记录；确认替换后才会写入当前内容。':'当前浏览器无法读取或保存本机数据。请导出进度 JSON 手动备份。';
+   $('storageMessage').textContent=recovering?'旧记录格式异常，原始数据仍在本机，当前编辑不会覆盖它。请先下载原始记录；确认替换后才会写入当前内容。':(readFailed?'未能读取本机记录。当前编辑仅为草稿，不会覆盖旧记录，也不会自动保存。请先导出草稿；重新打开前请确认本机存储可用。':'当前浏览器无法读取或保存本机数据。请导出进度 JSON 手动备份。');
    $('recoveryActions').classList.toggle('hidden',!recovering);
  }
  function save(replaceRecovery=false){
-   if(originalRecovery!==null&&!replaceRecovery){canSave=false;storageFeedback();return false;}
+   if((readFailed||originalRecovery!==null)&&!replaceRecovery){canSave=false;storageFeedback();return false;}
    try{localStorage.setItem(K,JSON.stringify(store));originalRecovery=null;readFailed=false;canSave=true;storageFeedback();return true;}
    catch{canSave=false;storageFeedback();return false;}
  }
@@ -99,7 +99,7 @@
  $('taskTxtExport').addEventListener('click',()=>{const visible=visibleTasks();const lines=['社招拿 Offer · 当前任务清单','作者：AI 酋长 Andy / 星觉科技','微信：AIPMAndy','个人官网：https://metaver.vip/','公司官网：https://www.a6no1.cn/','说明：仅导出当前筛选的公开任务内容，不包含个人岗位记录或薪酬输入。',`当前筛选共 ${visible.length} 项`,''];visible.forEach(t=>{lines.push(`[${store.done.includes(t.id)?'已完成':'未完成'}] ${t.id} · ${t.stage} · ${t.title}`,'执行：'+t.do,'凭证：'+t.done,'受阻：'+t.stuck,'');});download('offer-current-tasks.txt','text/plain;charset=utf-8','\ufeff'+lines.join('\r\n'));});
  $('downloadRecovery').addEventListener('click',()=>{if(originalRecovery!==null)download('offer-original-recovery.json','application/json;charset=utf-8',originalRecovery);});
  $('replaceRecovery').addEventListener('click',()=>{if(originalRecovery!==null&&confirm((document.documentElement.lang==='en'?"Replace unreadable records with the current page? Download the original records first.":'这将用当前页面内容替换旧的异常记录。请先下载原始记录。确认替换？')))save(true);});
- $('backup').addEventListener('click',()=>download('offer-guide-backup.json','application/json;charset=utf-8',JSON.stringify({...store,exportedAt:new Date().toISOString()},null,2)));
+ for(const id of ['backup','storageDraftBackup']) $(id).addEventListener('click',()=>download('offer-guide-backup.json','application/json;charset=utf-8',JSON.stringify({...store,exportedAt:new Date().toISOString()},null,2)));
  $('restore').addEventListener('change',async(e)=>{const file=e.target.files?.[0];if(!file)return;if(file.size>2000000){alert((document.documentElement.lang==='en'?"This file exceeds the 2 MB import limit.":'文件超过2MB，不予导入。'));e.target.value='';return;}try{const d=validate(JSON.parse(await file.text()));if(!d)throw Error('格式不正确');if(confirm((document.documentElement.lang==='en'?"Importing will replace your current tasks and job records. Continue?":'导入将覆盖当前任务与岗位记录，确认继续？'))){store=d;const persisted=save(true);updateProgress();renderTasks();renderJobs();alert(persisted?(document.documentElement.lang==='en'?"Imported and saved.":'已导入到当前浏览器。'):(document.documentElement.lang==='en'?"Imported, but not saved. Export a backup before leaving.":'已导入当前页面，但未保存成功，请备份。'));}}catch(err){alert(document.documentElement.lang==='en'?'Import failed. Choose a valid JSON backup from this guide.':'无法导入：'+err.message);}e.target.value='';});
  function csvEsc(s){let x=String(s??'');if(/^[\s]*[=+@\-]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';}
  $('csvExport').addEventListener('click',()=>{const rows=[['公司','岗位','当前状态','曾达到最高阶段','录入日期'],...store.jobs.map(j=>[j.company,j.role,j.status,STATUS[j.maxRank]||'已投递',j.date])];download('job-pipeline.csv','text/csv;charset=utf-8','\ufeff'+rows.map(r=>r.map(csvEsc).join(',')).join('\r\n'));});
@@ -528,6 +528,8 @@
     "卡住时：": "If stuck",
     "下载当前任务 TXT ↓": "Download tasks (TXT) ↓",
     "导出全部进度 JSON ↓": "Export progress (JSON) ↓",
+    "导出当前草稿 JSON ↓": "Export current draft (JSON) ↓",
+    "未能读取本机记录。当前编辑仅为草稿，不会覆盖旧记录，也不会自动保存。请先导出草稿；重新打开前请确认本机存储可用。": "Local records could not be read. Edits are drafts only: they will not overwrite existing records or be saved automatically. Export the draft before reopening; make sure local storage is available.",
     "导入进度 JSON ↑": "Import progress (JSON) ↑",
     "清空勾选": "Clear checks",
     "求职漏斗：别再靠猜": "Application tracker",

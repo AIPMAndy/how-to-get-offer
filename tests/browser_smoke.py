@@ -170,6 +170,51 @@ def run(base_url):
                 assert not page.locator('#storageWarning').is_visible()
                 print('PASS corrupt local backup preserved until explicit recovery replacement')
                 recovery.close()
+            # A temporary initial read error must not turn unknown data into an empty writable store.
+            for width, height, theme in ((360, 780, "light"), (390, 844, "dark"), (1280, 900, "light"),
+                                         (360, 780, "dark"), (390, 844, "light"), (1280, 900, "dark")):
+                guarded = browser.new_context(viewport={"width": width, "height": height},
+                                              color_scheme=theme, locale="zh-CN", accept_downloads=True)
+                guarded.add_init_script("""(() => {
+                    const key = 'how-to-get-offer.v1';
+                    const nativeGet = Storage.prototype.getItem;
+                    const old = JSON.stringify({version:1,done:[],jobs:[
+                        {id:'existing',company:'Existing teaching record',role:'Example',status:'Offer',date:'2026-12-12',maxRank:4}
+                    ]});
+                    localStorage.setItem(key, old);
+                    window.__expectedStored = old;
+                    let failed = false;
+                    Storage.prototype.getItem = function(k) {
+                        if (this === localStorage && k === key && !failed) {
+                            failed = true;
+                            throw new Error('Simulated temporary read failure');
+                        }
+                        return nativeGet.call(this, k);
+                    };
+                })()""")
+                page = guarded.new_page()
+                page.goto(base_url, wait_until='networkidle')
+                assert page.locator('#storageWarning').is_visible()
+                warning = page.locator('#storageWarning').bounding_box()
+                mast = page.locator('#mast').bounding_box()
+                assert warning and mast and warning['y'] >= mast['y'] + mast['height'] - 1 and warning['y'] + warning['height'] <= height, 'initial storage warning must be fully visible before editing'
+                assert page.locator('#storageDraftBackup').is_visible()
+                page.screenshot(path=str(OUT / f'read-warning-{width}-{theme}.png'))
+                page.locator('#taskList .task input[type=checkbox]').first.check()
+                assert '1 / 100' in page.locator('#progressNum').inner_text()
+                assert page.evaluate("localStorage.getItem('how-to-get-offer.v1') === window.__expectedStored")
+                assert page.locator('#storageWarning').is_visible()
+                with page.expect_download() as backup_file:
+                    page.locator('#storageDraftBackup').focus()
+                    page.locator('#storageDraftBackup').press('Enter')
+                import json
+                draft = json.loads(Path(backup_file.value.path()).read_text(encoding='utf-8'))
+                assert len(draft['done']) == 1 and draft['jobs'] == []
+                page.locator('#storageWarning').scroll_into_view_if_needed()
+                assert_no_overflow(page, f"read-failure/{width}/{theme}")
+                page.screenshot(path=str(OUT / f"read-failure-{width}-{theme}.png"), full_page=True)
+                print(f"PASS initial read failure preserves original storage and permits draft export: {width}/{theme}")
+                guarded.close()
         finally:
             browser.close()
 
