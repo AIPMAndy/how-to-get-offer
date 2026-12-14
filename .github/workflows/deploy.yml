@@ -110,3 +110,31 @@ jobs:
                   print(f"Pages warming ({attempt+1}/24): {exc}")
                   time.sleep(5)
           PY
+
+  live-browser:
+    name: Verify anonymous public browser interactions
+    needs: pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Chromium test runner
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Verify live site at published URL
+        run: |
+          python tests/browser_smoke.py --base-url https://aipmandy.github.io/how-to-get-offer/
+      - name: Preserve public browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: offer-public-browser-${{ github.run_attempt }}
+          path: artifacts/browser-qa/*.png
+          if-no-files-found: warn
+          retention-days: 30
