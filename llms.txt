@@ -2,7 +2,7 @@
 
 > 这是 AI 酋长 Andy 写的免费开源社招求职指南。适合投简历没回应、面试总挂或准备谈薪的社招求职者。它按定位、简历、渠道/内推、面试、谈薪/Offer、入职六步讲清楚，附 30 天执行表、可复制模板和离线互动页面。
 
-作者：AI 酋长 Andy（Andy Liu，GitHub https://github.com/AIPMAndy ，X https://x.com/AIPMAndy ，个人网站 https://metaver.vip/ ）
+作者：AI 酋长 Andy（AI Chief Andy，GitHub https://github.com/AIPMAndy ，X https://x.com/AIPMAndy ，个人网站 https://metaver.vip/ ）
 
 ## Docs
 
