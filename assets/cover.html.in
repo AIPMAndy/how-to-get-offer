@@ -18,6 +18,7 @@
  <div class="contacts">
   <a href="https://x.com/AIPMAndy">X @AIPMAndy</a>
   <a href="https://metaver.vip/"><span data-en="Personal site">个人官网</span></a><a href="https://www.a6no1.cn/"><span data-en="Company site">公司官网</span></a>
+  <a href="llms.txt"><span data-en="Reading guide">手册导读</span></a>
   <a href="https://github.com/AIPMAndy/how-to-get-offer">GitHub</a>
  </div>
  <small class="en-hint" id="en-hint" lang="en" hidden>Longer readings, original exercises and downloads are in Chinese.</small>

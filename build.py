@@ -24,6 +24,7 @@ def build():
 <meta property="og:title" content="社招拿 Offer 指南｜求职任务、投递记录与薪酬对比 · Andy">
 <meta property="og:description" content="社招拿 Offer 的六个环节，从定位、简历、渠道、面试到谈薪与入职。按卡点筛选 100 项任务，本地跟踪投递进度、导出备份并比较薪酬。">
 <meta property="og:image" content="https://aipmandy.github.io/how-to-get-offer/assets/preview.png">
+<link rel="alternate" type="text/plain" href="https://aipmandy.github.io/how-to-get-offer/llms.txt" title="手册导读 / Reading guide">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="社招拿 Offer 指南｜求职任务、投递记录与薪酬对比 · Andy">
