@@ -29,7 +29,7 @@ STYLE = r"""
  size:A4; margin:19mm 18mm 19mm;
  @top-left {content:"XINGJUE  /  CAREER FIELD NOTES";font:7.5pt "Noto Sans CJK SC";color:#708097;letter-spacing:.09em}
  @top-right {content:string(chapter);font:7.5pt "Noto Sans CJK SC";color:#708097}
- @bottom-left {content:"AI 酋长 Andy  ·  微信 AIPMAndy";font:7.5pt "Noto Sans CJK SC";color:#708097}
+ @bottom-left {content:"AI酋长Andy  ·  微信 AIPMAndy";font:7.5pt "Noto Sans CJK SC";color:#708097}
  @bottom-right {content:counter(page);font:8pt "Noto Sans CJK SC";color:#708097}
 }
 @page:first {margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
@@ -148,7 +148,7 @@ def build():
 <p class="sub">从职业定位到简历、投递、面试、谈薪和入职。把每一步变成可验证的行动，不靠“保 Offer”承诺。</p>
 <div class="sep"></div><div class="metrics"><div><b>06</b><small>求职关键阶段</small></div>
 <div><b>100</b><small>行动任务</small></div><div><b>30</b><small>天实操路线</small></div></div>
-<p class="bottom">AI 酋长 Andy / 星觉科技<br>微信 AIPMAndy<br>metaver.vip · www.a6no1.cn<br>免费开源 · 完整原始来源</p></section>'''
+<p class="bottom">AI酋长Andy / 星觉科技<br>微信 AIPMAndy<br>metaver.vip · www.a6no1.cn<br>免费开源 · 完整原始来源</p></section>'''
     toc=[]
     for code,label,group in active:
         toc.append(f'<div class="toc-group"><h3>{e(code)} / {e(label)}</h3>')

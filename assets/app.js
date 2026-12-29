@@ -96,7 +96,7 @@
    return;
  }if(store.jobs.length>=5000){alert((document.documentElement.lang==='en'?"5,000 records reached. Export a backup before removing old records.":'最多保存5000条，请导出备份后删除旧数据。'));return;}const job={id:String(Date.now())+'-'+Math.random().toString(36).slice(2,9),company:company.slice(0,80),role:role.slice(0,80),status:$('jobStatus').value,date:new Date().toLocaleDateString('zh-CN'),maxRank:$('jobStatus').value==='已结束'?0:STATUS.indexOf($('jobStatus').value)};store.jobs.unshift(job);save();renderJobs();$('jobForm').reset();$('jobCompany').focus({preventScroll:true});});
  function download(name,mime,body){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([body],{type:mime}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
- $('taskTxtExport').addEventListener('click',()=>{const visible=visibleTasks();const lines=['社招拿 Offer · 当前任务清单','作者：AI 酋长 Andy / 星觉科技','微信：AIPMAndy','个人官网：https://metaver.vip/','公司官网：https://www.a6no1.cn/','说明：仅导出当前筛选的公开任务内容，不包含个人岗位记录或薪酬输入。',`当前筛选共 ${visible.length} 项`,''];visible.forEach(t=>{lines.push(`[${store.done.includes(t.id)?'已完成':'未完成'}] ${t.id} · ${t.stage} · ${t.title}`,'执行：'+t.do,'凭证：'+t.done,'受阻：'+t.stuck,'');});download('offer-current-tasks.txt','text/plain;charset=utf-8','\ufeff'+lines.join('\r\n'));});
+ $('taskTxtExport').addEventListener('click',()=>{const visible=visibleTasks();const lines=['社招拿 Offer · 当前任务清单','作者：AI酋长Andy / 星觉科技','微信：AIPMAndy','个人官网：https://metaver.vip/','公司官网：https://www.a6no1.cn/','说明：仅导出当前筛选的公开任务内容，不包含个人岗位记录或薪酬输入。',`当前筛选共 ${visible.length} 项`,''];visible.forEach(t=>{lines.push(`[${store.done.includes(t.id)?'已完成':'未完成'}] ${t.id} · ${t.stage} · ${t.title}`,'执行：'+t.do,'凭证：'+t.done,'受阻：'+t.stuck,'');});download('offer-current-tasks.txt','text/plain;charset=utf-8','\ufeff'+lines.join('\r\n'));});
  $('downloadRecovery').addEventListener('click',()=>{if(originalRecovery!==null)download('offer-original-recovery.json','application/json;charset=utf-8',originalRecovery);});
  $('replaceRecovery').addEventListener('click',()=>{if(originalRecovery!==null&&confirm((document.documentElement.lang==='en'?"Replace unreadable records with the current page? Download the original records first.":'这将用当前页面内容替换旧的异常记录。请先下载原始记录。确认替换？')))save(true);});
  for(const id of ['backup','storageDraftBackup']) $(id).addEventListener('click',()=>download('offer-guide-backup.json','application/json;charset=utf-8',JSON.stringify({...store,exportedAt:new Date().toISOString()},null,2)));
@@ -329,7 +329,7 @@
     "个人网站 ↗": "Personal site ↗",
     "GitHub 项目 ↗": "GitHub ↗",
     "咨询与陪跑 ↗": "Coaching ↗",
-    "AI 酋长 Andy": "Andy",
+    "AI酋长Andy": "Andy",
     "导出进度": "Export",
     "导入进度": "Import",
     "打印": "Print",

@@ -82,7 +82,7 @@ class Integrity(unittest.TestCase):
             body=p.read_text('utf-8')
             url='https://aipmandy.github.io/how-to-get-offer/'+p.relative_to(ROOT).as_posix()
             self.assertIn(f'<link rel="canonical" href="{url}">',body,p)
-            self.assertIn('name="author" content="AI 酋长 Andy"',body,p)
+            self.assertIn('name="author" content="AI酋长Andy"',body,p)
             self.assertIn('https://www.a6no1.cn/',body,p)
             self.assertIn('研究来源及历史核验日',body,p)
             scripts=re.findall(r'<script type="application/ld\+json">(.*?)</script>',body,re.S)
@@ -91,7 +91,7 @@ class Integrity(unittest.TestCase):
             self.assertEqual(structured['@type'],'WebPage',p)
             self.assertEqual(structured['url'],url,p)
             self.assertEqual(structured['isPartOf']['@id'],'https://aipmandy.github.io/how-to-get-offer/#work',p)
-            self.assertEqual(structured['author']['name'],'AI 酋长 Andy',p)
+            self.assertEqual(structured['author']['name'],'AI酋长Andy',p)
             self.assertEqual(structured['publisher']['url'],'https://www.a6no1.cn/',p)
 
     def test_bad_url_blocked_by_renderer(self):
@@ -99,7 +99,7 @@ class Integrity(unittest.TestCase):
 
     def test_readme_links_markdown_sources(self):
         readme=(ROOT/'README.md').read_text('utf-8')
-        self.assertIn('AI 酋长 Andy',readme)
+        self.assertIn('AI酋长Andy',readme)
         self.assertIn('免费',readme)
         self.assertIn('微信',readme)
         self.assertIn('https://job.mohrss.gov.cn/',readme)
