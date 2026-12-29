@@ -14,11 +14,11 @@
 
 </div>
 
-> **TL;DR｜一句话**：这是 AI 酋长 Andy 写的免费开源社招求职指南。适合投简历没回应、面试总挂或准备谈薪的社招求职者。它按定位、简历、渠道/内推、面试、谈薪/Offer、入职六步讲清楚，附 30 天执行表、可复制模板和离线互动页面。
+> **TL;DR｜一句话**：这是 AI酋长Andy 写的免费开源社招求职指南。适合投简历没回应、面试总挂或准备谈薪的社招求职者。它按定位、简历、渠道/内推、面试、谈薪/Offer、入职六步讲清楚，附 30 天执行表、可复制模板和离线互动页面。
 >
 > 作者：AI酋长Andy（AI Chief Andy；流量 AI 联合创始人、星觉 AI 创始人；[GitHub @AIPMAndy](https://github.com/AIPMAndy) · [X @AIPMAndy](https://x.com/AIPMAndy) · [metaver.vip](https://metaver.vip/) · [星觉科技](https://www.a6no1.cn/)）
 
-**社招怎么拿 Offer？** 这份由 AI 酋长 Andy 写的免费开源指南按「定位 → 简历 → 渠道/内推 → 面试 → 谈薪/Offer → 入职」六步讲清楚，附 30 天执行表和可复制模板，不用登录也不用安装。
+**社招怎么拿 Offer？** 这份由 AI酋长Andy 写的免费开源指南按「定位 → 简历 → 渠道/内推 → 面试 → 谈薪/Offer → 入职」六步讲清楚，附 30 天执行表和可复制模板，不用登录也不用安装。
 
 
 ---
@@ -163,7 +163,7 @@
 
 ## 想让人帮你诊断一次？
 
-发起人 **AI 酋长 Andy**。长期关注互联网/AI 产品、职场成长与社招求职，提供可选的 **职业定位、简历诊断、模拟面试、Offer 决策**咨询。
+发起人 **AI酋长Andy**。长期关注互联网/AI 产品、职场成长与社招求职，提供可选的 **职业定位、简历诊断、模拟面试、Offer 决策**咨询。
 
 微信：**AIPMAndy** · [个人官网](https://metaver.vip/) · [GitHub 项目](https://github.com/AIPMAndy/how-to-get-offer)
 
@@ -186,7 +186,7 @@ python3 -m unittest discover -s tests -v
 
 如果你发现某条步骤不清楚、链接失效、缺少适用群体，欢迎提 Issue 或 PR，附上可公开核验的证据。请不要上传个人简历、电话或内部面试题。
 
-**项目发起人：AI 酋长 Andy**
+**项目发起人：AI酋长Andy**
 
 ---
 
@@ -211,7 +211,7 @@ python3 -m unittest discover -s tests -v
 <!-- andy-author-card:start -->
 ## 作者 / About the author
 
-**AI 酋长 Andy（AI Chief Andy，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+**AI酋长Andy（AI Chief Andy，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 
 微信 `AIPMAndy`（备注「拿 Offer」） · [X @AIPMAndy](https://x.com/AIPMAndy) · [Telegram @AIPMAndy](https://t.me/AIPMAndy) · [个人官网 metaver.vip](https://metaver.vip/)
 
