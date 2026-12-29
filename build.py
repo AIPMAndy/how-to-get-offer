@@ -67,7 +67,14 @@ def build():
     ('市场薪资调查','playbooks/14-market-salary-research.md','真实薪资区间'),
     ('面试评分卡','templates/interview-scorecard.md','五维评审'),
     ('候选人一页纸','templates/candidate-one-pager.md','求职第一步'),
-    ('企业尽职调查','templates/company-due-diligence.md','12项风险核验')]
+    ('企业尽职调查','templates/company-due-diligence.md','12项风险核验'),
+    ('投递漏斗诊断', 'playbooks/01-funnel-diagnosis.md', '排查卡点'),
+    ('AI 求职指南', 'playbooks/05-ai-job-search.md', '核实生成内容'),
+    ('面试复盘卡', 'templates/interview-review.md', '逐题记录'),
+    ('谈薪对话卡', 'templates/salary-scripts.md', '按场景练习'),
+    ('B 端产品经理跳槽', 'examples/product-manager.md', '虚构教学案例 A'),
+    ('转向 AI 产品运营', 'examples/ops-to-ai.md', '虚构教学案例 B'),
+    ('竞聘技术负责人', 'examples/engineering-manager.md', '虚构教学案例 C')]
     for title,url,tip in links:
         html_doc+=f'<a class="resource" href="{url.removesuffix(".md")}.html"><span>{html.escape(title)}<small>{html.escape(tip)}</small></span><span aria-hidden="true">↗</span></a>'
     html_doc+='''</div></section><div class="cta"><div><div class="pill" style="color:#aeb7ff">OPTIONAL · NOT REQUIRED</div><h2>需要人帮你审一次简历或模拟面试？</h2><p>微信 AIPMAndy（备注「社招 Offer」）· 免费教材无需留资。需要岗位定位、简历证据或模拟面试，可进一步沟通。</p></div><div class="cta-links"><a class="btn" href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">了解咨询服务 ↗</a><a class="btn ghost" href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">星觉科技官网 ↗</a></div></div></div></main><footer class="wrap foot">© 2026 AI酋长Andy · 内容采用 CC BY 4.0，代码采用 MIT · <a href="https://github.com/AIPMAndy/how-to-get-offer" rel="noopener">GitHub</a> · <a href="PUBLISH.md">发布说明</a> · 所有用户数据默认仅存于本地浏览器。<br>微信 <strong>AIPMAndy</strong> · <a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网</a> · <a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">星觉科技官网</a> · 求职、职业发展与 AI 应用咨询可选，不影响免费使用。</footer>

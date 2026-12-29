@@ -4,6 +4,17 @@
 
 作者：AI酋长Andy（AI Chief Andy，GitHub https://github.com/AIPMAndy ，X https://x.com/AIPMAndy ，个人网站 https://metaver.vip/ ）
 
+## 面试前对公司了解不多，第一步做什么？
+
+只选“面试”阶段会得到 18 项任务。先做 S4-01，画一页业务图，写清产品、客户、收入来源，逐项标注公开出处和待核实的假设。 18 是任务数。资料不足时把疑问留给面试官。
+
+- [任务示例 JSON](https://aipmandy.github.io/how-to-get-offer/agent-task.json) 可直接读取，无需登录、提交信息或执行脚本。
+- [页面简答](https://aipmandy.github.io/how-to-get-offer/#task-example) 与 [筛选面试任务](https://aipmandy.github.io/how-to-get-offer/#tasks)。互动工具需启用 JavaScript。
+- 清除搜索和完成状态筛选，仅将阶段设为“面试”。原始数据字段为 stage。从 data/tasks.json 按 stage 精确筛选，沿用原始排列顺序。
+- 若遇到结果为空或不足 18 项，清空关键词，检查是否仅显示已完成或未完成的任务。
+- 选一条尚未证实的假设，改写为面试时能问的问题。
+- [面试准备](https://aipmandy.github.io/how-to-get-offer/guides/04-interview.html) · [面试章节原文](https://aipmandy.github.io/how-to-get-offer/guides/04-interview.md) · [任务清单](https://aipmandy.github.io/how-to-get-offer/data/tasks.json)
+
 ## Docs
 
 - [README](https://github.com/AIPMAndy/how-to-get-offer/blob/main/README.md): 项目说明（中文）
